@@ -4,6 +4,7 @@ baseurl: ""
 # Not part of the published site
 exclude:
   - README.md
+  - makefile
   - AGENTS.md
   - CLAUDE.md
   - tests

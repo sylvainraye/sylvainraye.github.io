@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Checks the built site (_site): translations, SEO tags and local files.
 
-Usage: jekyll build && python3 tests/test_site.py
+Usage: make test
 """
 import json
+import os
 import re
 import sys
 import unittest
@@ -11,7 +12,7 @@ import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 from pathlib import Path
 
-SITE = Path(__file__).resolve().parent.parent / "_site"
+SITE = Path(os.environ.get("SITE_DIR", Path(__file__).resolve().parent.parent / "_site"))
 BASE = "https://sylvainraye.github.io"
 PAGES = {"en": "/", "de": "/de/", "fr": "/fr/"}
 ALTERNATES = {**{lang: BASE + path for lang, path in PAGES.items()}, "x-default": BASE + "/"}
@@ -108,11 +109,11 @@ class SiteTest(unittest.TestCase):
         self.assertIn(f"Sitemap: {BASE}/sitemap.xml", (SITE / "robots.txt").read_text())
 
     def test_internal_files_are_not_published(self):
-        for name in ("README.md", "AGENTS.md", "CLAUDE.md", "tests"):
+        for name in ("README.md", "makefile", "AGENTS.md", "CLAUDE.md", "tests"):
             self.assertFalse((SITE / name).exists(), name)
 
 
 if __name__ == "__main__":
     if not SITE.is_dir():
-        sys.exit("_site is missing: run 'jekyll build' first")
+        sys.exit(f"{SITE} is missing: run 'make test'")
     unittest.main()

@@ -17,15 +17,15 @@ Les trois pages partagent le même gabarit, `_layouts/profile.html`. Pour change
 Le site est construit avec [Jekyll](https://jekyllrb.com/), sans plugin. GitHub Pages le construit automatiquement à chaque push sur `main`.
 
 ```bash
-jekyll serve
+make serve
 ```
 
-Puis ouvrir <http://localhost:4000>. Ouvrir `index.html` directement ne fonctionne plus.
+Puis ouvrir <http://localhost:4000>. `make` liste toutes les commandes disponibles. Ouvrir `index.html` directement ne fonctionne plus.
 
 ## Tests
 
 ```bash
-jekyll build && python3 tests/test_site.py
+make test
 ```
 
 Vérifie les traductions, les balises SEO, les données structurées, le sitemap et l'existence des fichiers liés.
@@ -51,6 +51,7 @@ Vérifie les traductions, les balises SEO, les données structurées, le sitemap
 ├── assets/             # Images, favicon, image de partage (og-image.jpg)
 ├── fonts/              # Polices auto-hébergées (Familjen Grotesk, Manrope)
 ├── tests/              # Tests du site construit
+├── makefile            # Commandes courantes (aperçu, tests, WebP…)
 └── README.md
 ```
 

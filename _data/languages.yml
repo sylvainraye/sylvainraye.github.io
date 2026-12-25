@@ -1,0 +1,10 @@
+# Order of the language switcher, hreflang links and sitemap
+- code: en
+  name: English
+  path: /
+- code: de
+  name: Deutsch
+  path: /de/
+- code: fr
+  name: Français
+  path: /fr/

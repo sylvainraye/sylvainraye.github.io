@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+{%- assign t = site.data.i18n[page.lang] %}
+<html lang="{{ page.html_lang | default: page.lang }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+{% include seo.html t=t %}
+  <meta name="theme-color" content="#07141d">
+  <link rel="icon" href="{{ '/assets/favicon.svg' | relative_url }}" type="image/svg+xml">
+  <link rel="preload" href="{{ '/fonts/familjen-grotesk-regular.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ '/fonts/familjen-grotesk-italic.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ '/fonts/manrope-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ '/assets/banner.webp' | relative_url }}" as="image" type="image/webp" fetchpriority="high">
+  <link rel="stylesheet" href="{{ '/css/styles.css' | relative_url }}">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">{{ t.ui.skip_to_content }}</a>
+  <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="{{ t.ui.sylvain_ray_back_to_top }}">
+        <span class="brand-name">Sylvain Rayé</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="{{ t.ui.primary_navigation }}">
+        <a href="#profile" data-nav="profile">{{ t.ui.profile }}</a>
+        <a href="#expertise" data-nav="expertise">Expertise</a>
+        <a href="#experience" data-nav="experience">{{ t.ui.experience }}</a>
+        <a href="#work" data-nav="work">{{ t.ui.selected_work }}</a>
+        <a href="#credentials" data-nav="credentials">{{ t.ui.credentials }}</a>
+        <a href="#stack" data-nav="stack">{{ t.ui.toolkit }}</a>
+        <a href="https://www.linkedin.com/in/sylvainraye/" target="_blank" rel="noopener" class="nav-icon" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+        <a href="https://github.com/diglin" target="_blank" rel="noopener" class="nav-icon" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
+      </nav>
+
+      <nav class="lang-switch" aria-label="{{ t.ui.choose_language }}">
+        {%- for l in site.data.languages %}
+        <a href="{{ l.path | relative_url }}" hreflang="{{ l.code }}" lang="{{ l.code }}" aria-label="{{ l.name }}"{% if l.code == page.lang %} aria-current="page"{% endif %}>{{ l.code | upcase }}</a>
+        {%- endfor %}
+      </nav>
+
+      <button class="menu-toggle" id="menu-toggle" data-label-open="{{ t.ui.open_menu }}" data-label-close="{{ t.ui.close_menu }}" aria-expanded="false" aria-controls="mobile-menu" aria-label="{{ t.ui.open_menu }}">
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobile-menu" aria-hidden="true" inert>
+    <nav class="mobile-nav" aria-label="{{ t.ui.mobile_navigation }}">
+      <a href="#profile"><span>01</span>{{ t.ui.profile }}</a>
+      <a href="#expertise"><span>02</span>Expertise</a>
+      <a href="#experience"><span>03</span>{{ t.ui.experience }}</a>
+      <a href="#work"><span>04</span>{{ t.ui.selected_work }}</a>
+      <a href="#credentials"><span>05</span>{{ t.ui.credentials }}</a>
+      <a href="#stack"><span>06</span>{{ t.ui.toolkit }}</a>
+      <a href="https://www.linkedin.com/in/sylvainraye/" target="_blank" rel="noopener"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></span>LinkedIn</a>
+      <a href="https://github.com/diglin" target="_blank" rel="noopener"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></span>GitHub</a>
+    </nav>
+    <p class="mobile-menu-foot">{{ t.ui.cto_project_manager_ecommerce_pim }}</p>
+  </div>
+
+  <main id="main">
+    <!-- ============================== HERO ============================== -->
+    <section class="hero" id="top">
+      <div class="hero-bg" id="hero-bg" aria-hidden="true"></div>
+      <div class="hero-grain" aria-hidden="true"></div>
+
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="hero-eyebrow hero-anim hero-anim--1">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            {{ t.ui.cto_project_manager_ecommerce_pim }}
+          </p>
+          <h1 class="hero-name hero-anim hero-anim--2">Sylvain <span class="italic">Rayé</span></h1>
+          <p class="hero-tagline hero-anim hero-anim--3">{{ t.hero.turning_complex_product_data_into }}</p>
+          <p class="hero-lead hero-anim hero-anim--4">{{ t.hero.n25_years_of_experience_delivering }}</p>
+          <div class="hero-actions hero-anim hero-anim--5">
+            <a class="btn btn-ghost" href="#work">
+              {{ t.hero.explore_selected_work }}
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a class="btn btn-ghost" href="#experience">{{ t.hero.view_experience }}</a>
+            <a class="btn btn-primary linkedin" href="https://www.linkedin.com/in/sylvainraye/" target="_blank">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+              {{ t.hero.contact_via_linkedin }}
+            </a>
+          </div>
+        </div>
+
+        <aside class="hero-card hero-anim hero-anim--6" aria-label="{{ t.hero.current_role }}">
+          <span class="hero-card-label"><i aria-hidden="true"></i>{{ t.hero.currently }}</span>
+          <img class="hero-card-photo" src="{{ '/assets/profil.webp' | relative_url }}" width="906" height="832" alt="{{ t.hero.portrait_of_sylvain_ray }}">
+          <p class="hero-card-title">{{ t.hero.independent_consultant_open_for_work }}</p>
+          <p class="hero-card-sub">{{ t.hero.i_am_a_partner_and }}</p>
+        </aside>
+      </div>
+
+      <a class="scroll-cue" href="#intro" aria-label="{{ t.hero.scroll_to_profile }}">
+        <span>{{ t.hero.scroll }}</span>
+        <i aria-hidden="true"></i>
+      </a>
+    </section>
+
+    <!-- ============================== STATS ============================== -->
+    <section class="stats" id="intro" aria-label="{{ t.stats.career_at_a_glance }}">
+      <div class="container stats-grid">
+        <div class="stat reveal">
+          <p class="stat-number"><span data-count="25">25</span><span class="stat-accent">+</span></p>
+          <p class="stat-label">{{ t.stats.years_of_experience }}</p>
+        </div>
+        <div class="stat reveal" style="--delay: 80ms">
+          <p class="stat-number"><span data-count="40">40</span><span class="stat-accent">+</span></p>
+          <p class="stat-label">{{ t.stats.projects_delivered }}</p>
+        </div>
+        <div class="stat reveal" style="--delay: 160ms">
+          <p class="stat-number">CHF <span class="stat-accent" data-count="210M">210M</span></p>
+          <p class="stat-label">{{ t.stats.estimated_platform_processing }}</p>
+        </div>
+        <div class="stat reveal" style="--delay: 240ms">
+          <p class="stat-number">1<span class="stat-accent">M+</span></p>
+          <p class="stat-label">{{ t.stats.skus_on_one_platform }}</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== CLIENTS ============================== -->
+    <section class="clients" aria-label="{{ t.clients.selected_clients }}">
+      <div class="container clients-head">
+        <span>{{ t.clients.trusted_by_teams_at }}</span>
+        <span class="clients-note">{{ t.clients.n40_brands_across_switzerland_and }}</span>
+      </div>
+      <div class="marquee">
+        <div class="marquee-track">
+          <div class="marquee-group">
+            <span class="client"><a href="https://www.computacenter.com/" target="_blank" rel="noopener">Computacenter</a></span>
+            <span class="client client--bold"><a href="https://www.rotho.com/" target="_blank" rel="noopener">Rotho</a></span>
+            <span class="client client--wide"><a href="https://jelmoli.ch/" target="_blank" rel="noopener">Jelmoli</a></span>
+            <span class="client client--serif"><a href="https://www.kjus.com/" target="_blank" rel="noopener">Kjus</a></span>
+            <span class="client client--wide"><a href="https://www.lalique.com/" target="_blank" rel="noopener">Lalique</a></span>
+            <span class="client"><a href="https://leroymerlin.co.za/" target="_blank" rel="noopener">Leroy Merlin</a></span>
+            <span class="client client--lower"><a href="https://www.ricardo.ch/" target="_blank" rel="noopener">ricardo</a></span>
+            <span class="client client--serif"><a href="https://www.e.leclerc/" target="_blank" rel="noopener">E.Leclerc</a></span>
+            <span class="client client--serif client--small"><a href="https://www.dior.com/" target="_blank" rel="noopener">Christian Dior Couture</a></span>
+            <span class="client client--wide"><a href="https://www.tagheuer.com/" target="_blank" rel="noopener">Tag Heuer</a></span>
+            <span class="client client--bold"><a href="https://www.fwg.ch/" target="_blank" rel="noopener">Familie Wiesner</a></span>
+            <span class="client client--serif"><a href="https://www.brentford.com/" target="_blank" rel="noopener">Brentford</a></span>
+          </div>
+          <div class="marquee-group" aria-hidden="true">
+            <span class="client"><a href="https://www.computacenter.com/" target="_blank" rel="noopener" tabindex="-1">Computacenter</a></span>
+            <span class="client client--bold"><a href="https://www.rotho.com/" target="_blank" rel="noopener" tabindex="-1">Rotho</a></span>
+            <span class="client client--wide"><a href="https://jelmoli.ch/" target="_blank" rel="noopener" tabindex="-1">Jelmoli</a></span>
+            <span class="client client--serif"><a href="https://www.kjus.com/" target="_blank" rel="noopener" tabindex="-1">Kjus</a></span>
+            <span class="client client--wide"><a href="https://www.lalique.com/" target="_blank" rel="noopener" tabindex="-1">Lalique</a></span>
+            <span class="client"><a href="https://leroymerlin.co.za/" target="_blank" rel="noopener" tabindex="-1">Leroy Merlin</a></span>
+            <span class="client client--lower"><a href="https://www.ricardo.ch/" target="_blank" rel="noopener" tabindex="-1">ricardo</a></span>
+            <span class="client client--serif"><a href="https://www.e.leclerc/" target="_blank" rel="noopener" tabindex="-1">E.Leclerc</a></span>
+            <span class="client client--serif client--small"><a href="https://www.dior.com/" target="_blank" rel="noopener" tabindex="-1">Christian Dior Couture</a></span>
+            <span class="client client--wide"><a href="https://www.tagheuer.com/" target="_blank" rel="noopener" tabindex="-1">Tag Heuer</a></span>
+            <span class="client client--bold"><a href="https://www.fwg.ch/" target="_blank" rel="noopener" tabindex="-1">Familie Wiesner</a></span>
+            <span class="client client--serif"><a href="https://www.brentford.com/" target="_blank" rel="noopener" tabindex="-1">Brentford</a></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== PROFILE ============================== -->
+    <section class="section profile" id="profile">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow"><span class="eyebrow-index">01</span><span class="eyebrow-line" aria-hidden="true"></span>{{ t.ui.profile }}</p>
+          <div class="section-head-grid">
+            <h2 class="section-title">{{ t.profile.where_business_strategy_meets_technical }}</h2>
+            <p class="section-intro">{{ t.profile.i_sit_between_the_boardroom }}</p>
+          </div>
+        </header>
+
+        <div class="profile-grid">
+          <div class="profile-story reveal">
+            <p class="profile-lead">{{ t.profile.i_turn_complex_product_data }}</p>
+            <p>{{ t.profile.over_25_years_and_40 }}</p>
+            <p>{{ t.profile.my_work_spans_the_full }}</p>
+
+            <ul class="profile-pillars">
+              <li>
+                <span class="pillar-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></svg></span>
+                <div><strong>{{ t.profile.endtoend_ownership }}</strong><span>{{ t.profile.from_the_first_workshop_to }}</span></div>
+              </li>
+              <li>
+                <span class="pillar-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></svg></span>
+                <div><strong>{{ t.profile.multitenant_multichannel }}</strong><span>{{ t.profile.rollouts_that_scale_across_brands }}</span></div>
+              </li>
+              <li>
+                <span class="pillar-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></svg></span>
+                <div><strong>{{ t.profile.handson_leadership }}</strong><span>{{ t.profile.decentralised_teams_partner_agencies_and }}</span></div>
+              </li>
+            </ul>
+          </div>
+
+          <aside class="snapshot reveal" style="--delay: 120ms" aria-label="{{ t.profile.at_a_glance }}">
+            <p class="snapshot-label">{{ t.profile.at_a_glance }}</p>
+            <dl class="snapshot-list">
+              <div><dt>{{ t.ui.experience }}</dt><dd>{{ t.profile.n25_years }}</dd></div>
+              <div><dt>{{ t.stats.projects_delivered }}</dt><dd>40+</dd></div>
+              <div><dt>{{ t.stats.estimated_platform_processing }}</dt><dd>CHF 210M</dd></div>
+              <div><dt>{{ t.profile.team_led }}</dt><dd>{{ t.profile.n10_people }}</dd></div>
+            </dl>
+            <div class="snapshot-focus">
+              <span>{{ t.profile.focus_areas }}</span>
+              <p>{{ t.profile.ecommerce_pim_crm_erp_integration }}</p>
+            </div>
+            <blockquote class="snapshot-quote">{{ t.profile.i_am_personally_invested_in }}</blockquote>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== EXPERTISE ============================== -->
+    <section class="section expertise" id="expertise">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow"><span class="eyebrow-index">02</span><span class="eyebrow-line" aria-hidden="true"></span>Expertise</p>
+          <div class="section-head-grid">
+            <h2 class="section-title">{{ t.expertise.five_disciplines_one_delivery_mindset }}</h2>
+            <p class="section-intro">{{ t.expertise.strategy_architecture_integrations_automation_and }}</p>
+          </div>
+        </header>
+
+        <div class="expertise-grid">
+          <article class="skill-card skill-card--strategy reveal">
+            <div class="skill-top">
+              <span class="skill-num">01</span>
+              <span class="skill-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="m12 3 9 4.5-9 4.5-9-4.5L12 3Z"/><path d="m3 12 9 4.5 9-4.5"/><path d="m3 16.5 9 4.5 9-4.5"/></svg>
+              </span>
+            </div>
+            <h3>{{ t.expertise.it_strategy_architecture }}</h3>
+            <p>{{ t.expertise.technology_and_platform_selection_it }}</p>
+            <ul class="tags">
+              <li>{{ t.expertise.platform_selection }}</li>
+              <li>{{ t.expertise.it_architecture }}</li>
+              <li>{{ t.expertise.build_vs_buy }}</li>
+              <li>{{ t.expertise.digitalisation }}</li>
+            </ul>
+          </article>
+
+          <article class="skill-card skill-card--leadership reveal" style="--delay: 100ms">
+            <div class="skill-top">
+              <span class="skill-num">02</span>
+              <span class="skill-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </span>
+            </div>
+            <h3>{{ t.expertise.leadership_delivery }}</h3>
+            <p>{{ t.expertise.leading_delivery_project_and_development }}</p>
+            <ul class="tags">
+              <li>{{ t.expertise.team_leadership }}</li>
+              <li>{{ t.expertise.agency_management }}</li>
+              <li>Agile · Scrum</li>
+            </ul>
+          </article>
+
+          <article class="skill-card skill-card--feature reveal">
+            <div class="skill-copy">
+              <div class="skill-top">
+                <span class="skill-num">03</span>
+                <span class="skill-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a6 6 0 0 1-12 0V8Z"/><path d="M12 19v3"/></svg>
+                </span>
+              </div>
+              <h3>{{ t.expertise.business_applications_integration }}</h3>
+              <p>{{ t.expertise.ecommerce_pim_crm_erp_plm }}</p>
+              <ul class="tags">
+                <li>{{ t.expertise.ecommerce }}</li>
+                <li>PIM</li>
+                <li>CRM · ERP</li>
+                <li>PLM · DAM</li>
+                <li>APIs</li>
+                <li>{{ t.expertise.data_migration }}</li>
+              </ul>
+            </div>
+
+            <div class="integration-map" role="img" aria-label="{{ t.expertise.product_data_flows_from_plm }}">
+              <div class="map-col map-col--sources">
+                <span class="map-node">PLM</span>
+                <span class="map-node">ERP</span>
+                <span class="map-node">DAM</span>
+                <span class="map-node">{{ t.expertise.suppliers }}</span>
+              </div>
+              <div class="map-bridge" aria-hidden="true"><i></i></div>
+              <div class="map-hub">
+                <small>{{ t.expertise.single_source }}</small>
+                <strong>PIM</strong>
+                <span>{{ t.expertise.product_data_core }}</span>
+              </div>
+              <div class="map-bridge" aria-hidden="true"><i></i></div>
+              <div class="map-col map-col--targets">
+                <span class="map-node map-node--accent">{{ t.expertise.ecommerce }}</span>
+                <span class="map-node">{{ t.expertise.marketplaces }}</span>
+                <span class="map-node">{{ t.expertise.b2b_portals }}</span>
+                <span class="map-node">CRM</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="skill-card reveal">
+            <div class="skill-top">
+              <span class="skill-num">04</span>
+              <span class="skill-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="m12 3-1.9 5.8L4 11l6.1 2.2L12 19l1.9-5.8L20 11l-6.1-2.2L12 3Z"/><path d="M19 3v4M17 5h4M5 16v3M3.5 17.5h3"/></svg>
+              </span>
+            </div>
+            <h3>{{ t.expertise.ai_automation }}</h3>
+            <p>{{ t.expertise.practical_ai_not_hype_cloud }}</p>
+            <ul class="tags">
+              <li>LLMs</li>
+              <li>Claude Code</li>
+              <li>Ollama</li>
+              <li>OpenRouter</li>
+              <li>n8n</li>
+              <li>Apache Hop</li>
+            </ul>
+          </article>
+
+          <article class="skill-card reveal" style="--delay: 100ms">
+            <div class="skill-top">
+              <span class="skill-num">05</span>
+              <span class="skill-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01M11 7.5h6M11 16.5h6"/></svg>
+              </span>
+            </div>
+            <h3>{{ t.expertise.it_operations_devops }}</h3>
+            <p>{{ t.expertise.server_network_and_backup_infrastructure }}</p>
+            <ul class="tags">
+              <li>{{ t.expertise.infrastructure }}</li>
+              <li>CI/CD</li>
+              <li>Docker</li>
+              <li>{{ t.expertise.operations }}</li>
+              <li>{{ t.expertise.cybersecurity }}</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== EXPERIENCE ============================== -->
+    <section class="section experience" id="experience">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow"><span class="eyebrow-index">03</span><span class="eyebrow-line" aria-hidden="true"></span>{{ t.ui.experience }}</p>
+          <div class="section-head-grid">
+            <h2 class="section-title">{{ t.experience.n25_years_of_building_leading }}</h2>
+            <p class="section-intro">{{ t.experience.from_metrology_laboratories_to_multitenant }}</p>
+          </div>
+        </header>
+
+        <div class="timeline">
+          <article class="timeline-item reveal">
+            <div class="timeline-meta">
+              <span class="timeline-period">{{ t.experience.n082026_present }}</span>
+              <span class="timeline-badge timeline-badge--now">{{ t.experience.current }}</span>
+            </div>
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <div class="timeline-body">
+              <header>
+                <h3>{{ t.experience.independent_consultant_aiassisted_development }}</h3>
+                <p class="timeline-org">{{ t.experience.selfemployed }}</p>
+              </header>
+              <p>{{ t.experience.i_am_building_and_maintaining }}</p>
+              <ul class="tags">
+                <li>{{ t.experience.ai_agents }}</li>
+                <li>{{ t.experience.product_build }}</li>
+                <li>Claude Code</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="timeline-item reveal">
+            <div class="timeline-meta">
+              <span class="timeline-period">07/2025 — 07/2026</span>
+              <span class="timeline-badge">{{ t.experience.career_break }}</span>
+            </div>
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <div class="timeline-body">
+              <header>
+                <h3>{{ t.experience.sabbatical_offshore_sailing_project }}</h3>
+                <p class="timeline-org">{{ t.experience.sailing_across_the_atlantic }}</p>
+              </header>
+              <p>{{ t.experience.i_led_an_offshore_sailing }}</p>
+              <ul class="tags">
+                <li>{{ t.experience.leadership }}</li>
+                <li>{{ t.experience.risk_management }}</li>
+                <li>{{ t.experience.weather_routing }}</li>
+                <li>{{ t.experience.selfreliance }}</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="timeline-item reveal">
+            <div class="timeline-meta">
+              <span class="timeline-period">06/2024 — 06/2025</span>
+            </div>
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <div class="timeline-body">
+              <header>
+                <h3>Head of Delivery</h3>
+                <p class="timeline-org">Arcmedia AG</p>
+              </header>
+              <ul class="timeline-list">
+                <li>{{ t.experience.i_managed_product_owners_and }}</li>
+                <li>{{ t.experience.i_delivered_the_three_main }}</li>
+              </ul>
+              <ul class="tags">
+                <li>{{ t.experience.delivery_leadership }}</li>
+                <li>PIM</li>
+                <li>{{ t.expertise.ecommerce }}</li>
+                <li>{{ t.experience.product_ownership }}</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="timeline-item reveal">
+            <div class="timeline-meta">
+              <span class="timeline-period">11/2013 — 06/2024</span>
+            </div>
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <div class="timeline-body">
+              <header>
+                <h3>{{ t.experience.business_owner_tech_lead_functional }}</h3>
+                <p class="timeline-org">Diglin GmbH</p>
+              </header>
+              <ul class="timeline-list">
+                <li>{{ t.experience.together_with_my_team_i }}</li>
+                <li>{{ t.experience.i_designed_and_implemented_integrations }}</li>
+                <li>{{ t.experience.i_participated_as_external_akeneo }}</li>
+              </ul>
+              <ul class="tags">
+                <li>{{ t.experience.n40_projects }}</li>
+                <li>{{ t.experience.n11_years }}</li>
+                <li>{{ t.experience.chf_210_million_revenue_generated }}</li>
+                <li>{{ t.experience.decentralised_team }}</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="timeline-item reveal">
+            <div class="timeline-meta">
+              <span class="timeline-period">06/2008 — 02/2015</span>
+            </div>
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <div class="timeline-body">
+              <header>
+                <h3>{{ t.experience.chief_technology_officer_fullstack_web }}</h3>
+                <p class="timeline-org">rissip GmbH</p>
+              </header>
+              <ul class="timeline-list">
+                <li>{{ t.experience.i_defined_specifications_and_technology }}</li>
+                <li>{{ t.experience.i_developed_delivered_and_maintained }}</li>
+                <li>{{ t.experience.i_managed_company_infrastructure_servers }}</li>
+              </ul>
+              <ul class="tags">
+                <li>CTO</li>
+                <li>Magento</li>
+                <li>{{ t.expertise.infrastructure }}</li>
+                <li>Full-stack</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+
+        <div class="earlier reveal">
+          <h3 class="earlier-title">{{ t.experience.earlier_chapters }}</h3>
+          <div class="earlier-grid">
+            <article class="earlier-card">
+              <div class="earlier-top"><span class="earlier-period">01/2017 &amp; 03/2021</span><span class="earlier-tag">{{ t.experience.venture }}</span></div>
+              <h4>{{ t.experience.cofounder_cto }}</h4>
+              <p class="earlier-org">lovbra.ch · lovbra GmbH</p>
+              <p>{{ t.experience.technical_lead_on_a_magento }}</p>
+            </article>
+            <article class="earlier-card">
+              <div class="earlier-top"><span class="earlier-period">10/2014 &amp; 10/2015</span><span class="earlier-tag">{{ t.experience.community }}</span></div>
+              <h4>{{ t.experience.conference_organizer }}</h4>
+              <p class="earlier-org">Meet Magento Switzerland</p>
+              <p>{{ t.experience.coorganised_the_largest_swiss_magento }}</p>
+            </article>
+            <article class="earlier-card">
+              <div class="earlier-top"><span class="earlier-period">03/2006 — 03/2008</span><span class="earlier-tag">{{ t.experience.early_career }}</span></div>
+              <h4>{{ t.experience.project_manager_intranet_web_developer }}</h4>
+              <p class="earlier-org">{{ t.experience.french_air_force }}</p>
+              <p>{{ t.experience.led_an_intranet_project_endtoend }}</p>
+            </article>
+            <article class="earlier-card">
+              <div class="earlier-top"><span class="earlier-period">10/2000 — 03/2006</span><span class="earlier-tag">{{ t.experience.early_career }}</span></div>
+              <h4>{{ t.experience.operator_metrology_electronics }}</h4>
+              <p class="earlier-org">{{ t.experience.french_air_force }}</p>
+              <p>{{ t.experience.calibration_in_the_primary_laboratory }}</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== SELECTED WORK ============================== -->
+    <section class="section section--dark work" id="work">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow"><span class="eyebrow-index">04</span><span class="eyebrow-line" aria-hidden="true"></span>{{ t.ui.selected_work }}</p>
+          <div class="section-head-grid">
+            <h2 class="section-title">{{ t.work.platforms_that_carry_real_business }}</h2>
+            <p class="section-intro">{{ t.work.selected_engagements_delivered_through_diglin }}</p>
+          </div>
+        </header>
+
+        <div class="work-grid">
+          <article class="case case--feature reveal">
+            <div class="case-copy">
+              <div class="case-top">
+                <span class="case-cat">{{ t.work.multitenant_b2b_commerce }}</span>
+                <span class="case-period">2021 — 2025</span>
+              </div>
+              <h3>Computacenter</h3>
+              <p class="case-tagline">{{ t.work.six_storefronts_one_connected_core }}</p>
+              <p>{{ t.work.six_multitenant_shops_with_a }}</p>
+              <ul class="tags">
+                <li>Adobe Commerce</li>
+                <li>Akeneo</li>
+                <li>{{ t.work.custom_development }}</li>
+                <li>Odoo → Abacus</li>
+              </ul>
+            </div>
+            <div class="cluster" aria-hidden="true">
+              <div class="cluster-top"><i></i><span>{{ t.work.n6_multitenant_shops }}</span></div>
+              <div class="cluster-grid">
+                <div class="cluster-tile"><span>YOULAP</span><i></i><i></i></div>
+                <div class="cluster-tile"><span>OST</span><i></i><i></i></div>
+                <div class="cluster-tile"><span>Unibasel</span><i></i><i></i></div>
+                <div class="cluster-tile"><span>Astrazeneca</span><i></i><i></i></div>
+                <div class="cluster-tile"><span>ETHZ</span><i></i><i></i></div>
+                <div class="cluster-tile"><span>Die Mobiliar</span><i></i><i></i></div>
+              </div>
+              <div class="cluster-foot"><span>Odoo</span><b>→</b><span>Abacus</span><em>{{ t.work.erp_integration }}</em></div>
+            </div>
+          </article>
+
+          <article class="case case--big reveal" style="--delay: 100ms">
+            <div class="case-top">
+              <span class="case-cat">{{ t.work.multichannel_pim }}</span>
+              <span class="case-period">2024 — 2025</span>
+            </div>
+            <p class="case-metric"><span class="metric-value">{{ t.work.rotho_sku_count }}</span><span class="metric-label">{{ t.work.skus_3_languages }}</span></p>
+            <h3>Rotho</h3>
+            <p>{{ t.work.product_data_from_several_sources }}</p>
+            <ul class="tags">
+              <li>Akeneo</li>
+              <li>Shopify</li>
+              <li>PlentyMarkets</li>
+              <li>Amazon</li>
+            </ul>
+          </article>
+
+          <article class="case reveal">
+            <div class="case-top">
+              <span class="case-cat">{{ t.work.hospitality_ecosystem }}</span>
+              <span class="case-period">2018 — 2025</span>
+            </div>
+            <p class="case-metric"><span class="metric-value">30+</span><span class="metric-label">{{ t.work.restaurants_5_brands }}</span></p>
+            <h3>Familie Wiesner Gastronomie</h3>
+            <p>{{ t.work.a_connected_group_platform_across }}</p>
+            <ul class="tags">
+              <li>Akeneo</li>
+              <li>OroCRM</li>
+              <li>Sylius</li>
+            </ul>
+          </article>
+
+          <article class="case reveal" style="--delay: 80ms">
+            <div class="case-top">
+              <span class="case-cat">{{ t.work.product_experience }}</span>
+              <span class="case-period">2019 — 2024</span>
+            </div>
+            <p class="case-metric"><span class="metric-value">20K</span><span class="metric-label">{{ t.work.products_in_akeneo }}</span></p>
+            <h3>Kjus</h3>
+            <p>{{ t.work.hightech_ski_and_golf_apparel }}</p>
+            <ul class="tags">
+              <li>Akeneo</li>
+              <li>Shopware</li>
+              <li>{{ t.work.plm_integration }}</li>
+            </ul>
+          </article>
+
+          <article class="case reveal" style="--delay: 160ms">
+            <div class="case-top">
+              <span class="case-cat">{{ t.work.premium_retail }}</span>
+              <span class="case-period">2014 — 2017</span>
+            </div>
+            <p class="case-metric"><span class="metric-value">50+</span><span class="metric-label">{{ t.work.premium_brands }}</span></p>
+            <h3>Jelmoli</h3>
+            <p>{{ t.work.a_magento_2_flagship_for }}</p>
+            <ul class="tags">
+              <li>Adobe Commerce</li>
+              <li>MedaPro PIM</li>
+              <li>CRM / ERP</li>
+            </ul>
+          </article>
+
+          <article class="case case--wide reveal">
+            <div class="case-wide-copy">
+              <div class="case-top">
+                <span class="case-cat">{{ t.work.global_akeneo_implementations }}</span>
+                <span class="case-period">2019 — 2022</span>
+              </div>
+              <h3>{{ t.work.international_brands_complex_catalogues }}</h3>
+              <p>{{ t.work.from_luxury_to_diy_and }}</p>
+              <ul class="tags">
+                <li>Akeneo</li>
+                <li>{{ t.work.pim_strategy }}</li>
+                <li>{{ t.work.data_modelling }}</li>
+                <li>{{ t.work.saas_migration }}</li>
+              </ul>
+            </div>
+            <div class="case-wide-list">
+              <ul class="global-list">
+                <li><strong>E.Leclerc (Galec)</strong><span>{{ t.work.n1m_skus }}</span></li>
+                <li><strong>{{ t.work.leroy_merlin_south_africa }}</strong><span>{{ t.work.n500_product_families }}</span></li>
+                <li><strong>Lalique</strong><span>{{ t.work.n4000_skus_10_families }}</span></li>
+                <li><strong>Christian Dior Couture · Tag Heuer</strong><span>On-premise → Akeneo SaaS</span></li>
+              </ul>
+              <p class="global-foot">{{ t.work.also_topaz_groupe_dubreuil_groupe }}</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="work-more reveal">
+          <p>{{ t.work.also_delivered_for }}</p>
+          <ul>
+            <li>Brentford</li>
+            <li>Digital Drink</li>
+            <li>Indupro</li>
+            <li>ricardo</li>
+            <li>MagicShop</li>
+            <li>Tauer Perfumes</li>
+            <li>Swibeco</li>
+            <li>Starline.de</li>
+            <li>Vitaland</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== CREDENTIALS ============================== -->
+    <section class="section credentials" id="credentials">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow"><span class="eyebrow-index">05</span><span class="eyebrow-line" aria-hidden="true"></span>{{ t.credentials.education_credentials }}</p>
+          <div class="section-head-grid">
+            <h2 class="section-title">{{ t.credentials.engineer_by_training_certified_by }}</h2>
+            <p class="section-intro">{{ t.credentials.formal_computerscience_foundations_reinforced_by }}</p>
+          </div>
+        </header>
+
+        <div class="credentials-grid">
+          <div class="credentials-left reveal">
+            <article class="degree-card">
+              <p class="degree-kicker">{{ t.credentials.masters_degree_with_distinction }}</p>
+              <h3>{{ t.credentials.engineer_in_computer_science }}</h3>
+              <p class="degree-school">École d'Ingénieur du Conservatoire National des Arts et Métiers (EICNAM) — Lyon, France</p>
+              <div class="degree-foot">
+                <span>2005 — 2007</span>
+                <span>{{ t.credentials.parttime_alongside_employment }}</span>
+              </div>
+              <p class="degree-note">{{ t.credentials.a_demanding_lifelongeducation_engineering_programme }}</p>
+            </article>
+
+            <div class="training-block">
+              <h3 class="subheading">{{ t.credentials.professional_training }}</h3>
+              <ul class="training-list">
+                <li><span>2020</span><div><strong>Oro Technical Training</strong><small>Oro Inc.</small></div></li>
+                <li><span>2018</span><div><strong>Akeneo Business Training</strong><small>Akeneo</small></div></li>
+                <li><span>2017 — 2018</span><div><strong>Magento 2 Backend &amp; Frontend Developer Training</strong><small>Jisse Reitsma &amp; Andreas von Studnitz</small></div></li>
+                <li><span>2012</span><div><strong>Scrum Master Training</strong><small>Agile Sparks</small></div></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="credentials-right reveal" style="--delay: 120ms">
+            <div class="cert-block">
+              <h3 class="subheading">{{ t.credentials.certifications }}</h3>
+              <ul class="cert-list">
+                <li><span>2018</span><div><strong>Magento 2 Solution Specialist</strong><small>#5705685</small></div></li>
+                <li><span>2014</span><div><strong>Magento 1 Solution Specialist</strong><small>#z96dus509d</small></div></li>
+                <li><span>2012</span><div><strong>Magento Developer Certified</strong><small>#27785766</small></div></li>
+                <li><span>2012</span><div><strong>Zend Certified Engineer — Zend Framework</strong><small>#ZEND020769</small></div></li>
+                <li><span>2012 — 2018</span><div><strong>Scrum Master Certified</strong><small>{{ t.credentials.agile_project_delivery }}</small></div></li>
+              </ul>
+            </div>
+
+            <div class="marine-block">
+              <div class="marine-head">
+                <span class="marine-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.2"/><path d="M12 7.2V21M5 13H2a10 10 0 0 0 20 0h-3M8 10h8"/></svg>
+                </span>
+                <div>
+                  <h3>{{ t.credentials.marine_credentials }}</h3>
+                  <p>{{ t.credentials.put_to_the_test_across }}</p>
+                </div>
+              </div>
+              <ul class="marine-list">
+                <li><span>2025</span>{{ t.credentials.swiss_certificate_of_competence_for }}</li>
+                <li><span>2024</span>{{ t.credentials.swiss_inland_waterway_licence_d }}</li>
+                <li><span>2024</span>{{ t.credentials.long_range_certificate_hf_vhf }}</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== TOOLKIT ============================== -->
+    <section class="section stack" id="stack">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow"><span class="eyebrow-index">06</span><span class="eyebrow-line" aria-hidden="true"></span>{{ t.ui.toolkit }}</p>
+          <div class="section-head-grid">
+            <h2 class="section-title">{{ t.toolkit.deep_stack_pragmatic_choices }}</h2>
+            <p class="section-intro">{{ t.toolkit.the_right_tool_for_the }}</p>
+          </div>
+        </header>
+
+        <div class="stack-grid">
+          <div class="stack-row reveal">
+            <h3>{{ t.toolkit.commerce_pim_crm_dam }}</h3>
+            <ul class="chips">
+              <li>Magento / Adobe Commerce</li>
+              <li>Shopify</li>
+              <li>Sylius</li>
+              <li>Shopware</li>
+              <li>OroCommerce B2B</li>
+              <li>FrontCommerce</li>
+              <li>Akeneo</li>
+              <li>Marello - Digital Operation Platform - B2B</li>
+              <li>OroCRM</li>
+              <li>Zoho</li>
+              <li>Wordpress</li>
+              <li>Drupal</li>
+              <li>Joomla</li>
+              <li>Jekyll</li>
+              <li>PlentyMarkets</li>
+              <li>Amazon Marketplace</li>
+              <li>Celum</li>
+              <li>Cloudinary</li>
+              <li>Canto</li>
+            </ul>
+          </div>
+
+          <div class="stack-row reveal">
+            <h3>{{ t.toolkit.integration_data }}</h3>
+            <ul class="chips">
+              <li>{{ t.toolkit.erp_crm_plm_dam_integration }}</li>
+              <li>SAP</li>
+              <li>PunchOut OCI &amp; cXML</li>
+              <li>Odoo</li>
+              <li>Abacus</li>
+              <li>Zoho</li>
+              <li>{{ t.toolkit.custom_erp }}</li>
+              <li>{{ t.toolkit.web_services_apis }}</li>
+              <li>{{ t.expertise.data_migration }}</li>
+              <li>Apache Hop (ETL)</li>
+              <li>n8n</li>
+              <li>Middleware</li>
+            </ul>
+          </div>
+
+          <div class="stack-row reveal">
+            <h3>{{ t.toolkit.languages_frameworks }}</h3>
+            <ul class="chips">
+              <li>PHP</li>
+              <li>Python</li>
+              <li>Symfony</li>
+              <li>TypeScript</li>
+              <li>GraphQL</li>
+              <li>PWA</li>
+              <li>Node.js</li>
+              <li>React</li>
+              <li>SQL</li>
+              <li>XML / JSON</li>
+              <li>CSS</li>
+              <li>Tailwind CSS</li>
+            </ul>
+          </div>
+
+          <div class="stack-row reveal">
+            <h3>{{ t.toolkit.infrastructure_devops }}</h3>
+            <ul class="chips">
+              <li>Docker</li>
+              <li>CI/CD</li>
+              <li>Jenkins</li>
+              <li>Capistrano</li>
+              <li>Deployer</li>
+              <li>Nginx</li>
+              <li>Apache</li>
+              <li>Varnish</li>
+              <li>MySQL</li>
+              <li>SQLite</li>
+              <li>PostgreSQL</li>
+              <li>Elasticsearch</li>
+              <li>Linux / Ubuntu / Debian</li>
+              <li>macOS</li>
+              <li>{{ t.toolkit.aws_glue_spark_notions }}</li>
+            </ul>
+          </div>
+
+          <div class="stack-row reveal">
+            <h3>{{ t.toolkit.ai_automation }}</h3>
+            <ul class="chips">
+              <li>Claude Code</li>
+              <li>Ollama</li>
+              <li>OpenRouter</li>
+              <li>{{ t.toolkit.cloud_local_llms }}</li>
+              <li>{{ t.toolkit.ai_coding_agents }}</li>
+              <li>{{ t.toolkit.n8n_workflows }}</li>
+              <li>{{ t.toolkit.apache_hop_pipelines }}</li>
+            </ul>
+          </div>
+
+          <div class="stack-row reveal">
+            <h3>{{ t.toolkit.delivery_design_tools }}</h3>
+            <ul class="chips">
+              <li>Scrum / Kanban</li>
+              <li>UML</li>
+              <li>BPML</li>
+              <li>{{ t.toolkit.design_patterns }}</li>
+              <li>Jira</li>
+              <li>Confluence</li>
+              <li>Git</li>
+              <li>Balsamiq / Storybook</li>
+              <li>Figma</li>
+              <li>Draw.io / Lucidchart</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================== FOOTER ============================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <p class="footer-eyebrow">Sylvain Rayé</p>
+          <h2 class="footer-title">{{ t.footer.complex_platformsclear_delivery }}</h2>
+        </div>
+        <a class="footer-top-link" href="#top">
+          {{ t.footer.back_to_top }}
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+        </a>
+      </div>
+      <div class="footer-bottom">
+        <p>{{ t.footer.n2026_sylvain_ray_contact_me }} <a href="https://www.linkedin.com/in/sylvainraye/" target="_blank" rel="noopener" class="footer-social" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a></p>
+        <nav aria-label="{{ t.footer.footer_navigation }}">
+          <a href="#profile">{{ t.ui.profile }}</a>
+          <a href="#expertise">Expertise</a>
+          <a href="#experience">{{ t.ui.experience }}</a>
+          <a href="#work">{{ t.ui.selected_work }}</a>
+          <a href="#credentials">{{ t.ui.credentials }}</a>
+          <a href="#stack">{{ t.ui.toolkit }}</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <script src="{{ '/js/main.js' | relative_url }}"></script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+{%- assign t = include.t -%}
+{%- assign canonical = page.url | absolute_url -%}
+{%- assign home = '/' | absolute_url -%}
+{%- assign share_image = '/assets/og-image.jpg' | absolute_url -%}
+  <title>{{ t.seo.title | escape }}</title>
+  <meta name="description" content="{{ t.seo.description | escape }}">
+  <meta name="author" content="Sylvain Rayé">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="{{ canonical }}">
+  {%- for l in site.data.languages %}
+  <link rel="alternate" hreflang="{{ l.code }}" href="{{ l.path | absolute_url }}">
+  {%- endfor %}
+  <link rel="alternate" hreflang="x-default" href="{{ home }}">
+  <meta property="og:type" content="profile">
+  <meta property="profile:first_name" content="Sylvain">
+  <meta property="profile:last_name" content="Rayé">
+  <meta property="og:site_name" content="Sylvain Rayé">
+  <meta property="og:url" content="{{ canonical }}">
+  <meta property="og:title" content="{{ t.seo.title | escape }}">
+  <meta property="og:description" content="{{ t.seo.description | escape }}">
+  <meta property="og:image" content="{{ share_image }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{ t.hero.portrait_of_sylvain_ray | escape }}">
+  <meta property="og:locale" content="{{ t.seo.og_locale }}">
+  {%- for l in site.data.languages %}{% unless l.code == page.lang %}
+  <meta property="og:locale:alternate" content="{{ site.data.i18n[l.code].seo.og_locale }}">
+  {%- endunless %}{% endfor %}
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": {{ home | append: '#website' | jsonify }},
+        "url": {{ home | jsonify }},
+        "name": "Sylvain Rayé",
+        "inLanguage": ["en", "de", "fr"]
+      },
+      {
+        "@type": "ProfilePage",
+        "@id": {{ canonical | append: '#page' | jsonify }},
+        "url": {{ canonical | jsonify }},
+        "name": {{ t.seo.title | jsonify }},
+        "description": {{ t.seo.description | jsonify }},
+        "inLanguage": {{ page.html_lang | default: page.lang | jsonify }},
+        "isPartOf": { "@id": {{ home | append: '#website' | jsonify }} },
+        "mainEntity": { "@id": {{ home | append: '#person' | jsonify }} }
+      },
+      {
+        "@type": "Person",
+        "@id": {{ home | append: '#person' | jsonify }},
+        "name": "Sylvain Rayé",
+        "givenName": "Sylvain",
+        "familyName": "Rayé",
+        "url": {{ home | jsonify }},
+        "image": {{ '/assets/profil.webp' | absolute_url | jsonify }},
+        "jobTitle": {{ t.seo.job_title | jsonify }},
+        "description": {{ t.seo.description | jsonify }},
+        "sameAs": ["https://www.linkedin.com/in/sylvainraye/", "https://github.com/diglin"],
+        "knowsAbout": ["eCommerce", "Product Information Management (PIM)", "CRM", "ERP integration", "Akeneo", "Adobe Commerce", "Magento", "Shopify", "Shopware", "Sylius", "OroCommerce", "IT architecture", "Agile project management", "DevOps", "AI automation"],
+        "alumniOf": { "@type": "CollegeOrUniversity", "name": "Conservatoire National des Arts et Métiers (EICNAM)" },
+        "hasCredential": [
+          { "@type": "EducationalOccupationalCredential", "name": "Magento 2 Solution Specialist" },
+          { "@type": "EducationalOccupationalCredential", "name": "Magento 1 Solution Specialist" },
+          { "@type": "EducationalOccupationalCredential", "name": "Magento Developer Certified" },
+          { "@type": "EducationalOccupationalCredential", "name": "Zend Certified Engineer — Zend Framework" },
+          { "@type": "EducationalOccupationalCredential", "name": "Scrum Master Certified" }
+        ]
+      }
+    ]
+  }
+  </script>

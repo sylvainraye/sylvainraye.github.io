@@ -1,0 +1,10 @@
+title: Sylvain Rayé
+url: https://sylvainraye.github.io
+baseurl: ""
+# Not part of the published site
+exclude:
+  - README.md
+  - AGENTS.md
+  - CLAUDE.md
+  - tests
+  - vendor

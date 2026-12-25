@@ -15,7 +15,7 @@
   const setMenu = (open) => {
     if (!menuToggle || !mobileMenu) return;
     menuToggle.setAttribute('aria-expanded', String(open));
-    menuToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    menuToggle.setAttribute('aria-label', open ? menuToggle.dataset.labelClose : menuToggle.dataset.labelOpen);
     mobileMenu.classList.toggle('is-open', open);
     mobileMenu.setAttribute('aria-hidden', String(!open));
     if (open) {
@@ -42,7 +42,7 @@
       }
     });
 
-    const desktopMq = window.matchMedia('(min-width: 1021px)');
+    const desktopMq = window.matchMedia('(min-width: 1161px)');
     const closeOnDesktop = (event) => {
       if (event.matches) setMenu(false);
     };

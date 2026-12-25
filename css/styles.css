@@ -372,6 +372,13 @@ body.menu-open .site-header {
 .btn:hover svg {
   transform: translateX(3px);
 }
+.btn.linkedin svg {
+  fill: currentColor;
+  stroke: none;
+}
+.btn.linkedin:hover svg {
+  transform: none;
+}
 .btn-primary {
   background: var(--purple);
   color: #fff;
@@ -560,6 +567,14 @@ body.menu-open .site-header {
   border-radius: 50%;
   background: var(--purple-light);
 }
+.hero-card-photo {
+  display: block;
+  width: 100%;
+  max-width: 240px;
+  height: auto;
+  margin-top: 0.8rem;
+  border-radius: 12px;
+}
 .hero-card-title {
   margin-top: 0.6rem;
   font-family: var(--font-serif);
@@ -700,7 +715,8 @@ body.menu-open .site-header {
   animation: marquee 42s linear infinite;
   will-change: transform;
 }
-.marquee:hover .marquee-track {
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track {
   animation-play-state: paused;
 }
 .marquee-group {
@@ -721,7 +737,9 @@ body.menu-open .site-header {
   white-space: nowrap;
   transition: color 0.25s ease;
 }
-.client:hover { color: var(--ink); }
+.client:hover,
+.client:focus-within { color: var(--ink); }
+.client a:focus-visible { outline-offset: -2px; }
 .client--bold { font-weight: 800; letter-spacing: -0.035em; }
 .client--wide { font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; font-size: 0.98rem; }
 .client--lower { font-weight: 800; letter-spacing: -0.03em; }
@@ -2160,7 +2178,20 @@ body.menu-open .site-header {
     grid-template-columns: minmax(0, 1fr);
   }
   .hero-card {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr;
+    column-gap: 1.5rem;
     width: 100%;
+  }
+  .hero-card > * {
+    grid-column: 2;
+  }
+  .hero-card-photo {
+    grid-column: 1;
+    grid-row: 1 / -1;
+    align-self: start;
+    margin-top: 0;
   }
   .hero-copy, .hereo-card {
     max-width: 900px;
@@ -2397,6 +2428,16 @@ body.menu-open .site-header {
 }
 
 @media (max-width: 480px) {
+  .hero-card {
+    display: block;
+  }
+  .hero-card-photo {
+    max-width: none;
+    margin-top: 0.9rem;
+  }
+  .hero-card-title {
+    margin-top: 1rem;
+  }
   .hero-actions {
     gap: 0.65rem;
   }

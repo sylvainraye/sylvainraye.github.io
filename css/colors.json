@@ -1,0 +1,20 @@
+{
+  "name": null,
+  "colors": [
+    {
+      "hex": "#400A59",
+      "name": "purple deep",
+      "weight": 0.286
+    },
+    {
+      "hex": "#9452BA",
+      "name": "purple",
+      "weight": 0.429
+    },
+    {
+      "hex": "#D8BFE6",
+      "name": "purple light",
+      "weight": 0.286
+    }
+  ]
+}

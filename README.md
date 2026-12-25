@@ -45,7 +45,7 @@ Le site peut ensuite être hébergé tel quel sur n'importe quel hébergement st
 
 ## Crédit photo
 
-La photographie de bannière provient d'Unsplash (photo `photo-1558494949-ef010cbdcc31`, serveurs et câblage). Licence Unsplash : utilisation gratuite, y compris commerciale, sans attribution obligatoire.
+La photographie de bannière provient d'Unsplash (photo `allume-macbook-pro-a-cote-dune-tasse-grise-Px3iBXV-4TU`, laptop et image de produit). Licence Unsplash : utilisation gratuite, y compris commerciale, sans attribution obligatoire.
 
 ## Accessibilité et performance
 

@@ -24,7 +24,7 @@ Le site peut ensuite être hébergé tel quel sur n'importe quel hébergement st
 ├── assets/
 │   ├── banner.jpg      # Image de bannière (photographie de datacenter)
 │   └── favicon.svg     # Monogramme SR
-├── fonts/              # Polices auto-hébergées (Instrument Serif, Manrope)
+├── fonts/              # Polices auto-hébergées (Familjen Grotesk, Manrope)
 └── README.md
 ```
 

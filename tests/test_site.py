@@ -15,7 +15,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 SITE = Path(os.environ.get("SITE_DIR", Path(__file__).resolve().parent.parent / "_site"))
-BASE = "https://sylvainraye.github.io"
+BASE = "https://sylvainraye.ch"
 PAGES = {"en": "/", "de": "/de/", "fr": "/fr/"}
 ALTERNATES = {**{lang: BASE + path for lang, path in PAGES.items()}, "x-default": BASE + "/"}
 

@@ -6,6 +6,8 @@ Usage: make test
 import json
 import os
 import re
+import shutil
+import subprocess
 import sys
 import unittest
 import xml.etree.ElementTree as ET
@@ -76,7 +78,8 @@ class SiteTest(unittest.TestCase):
                 self.assertEqual([n["@type"] for n in graph], ["WebSite", "ProfilePage", "Person"])
 
     def test_translations_are_complete(self):
-        structure = {lang: [t for t, _ in page.tags if t not in ("meta",)] for lang, page in self.pages.items()}
+        tags = {lang: [t for t, _ in page.tags] for lang, page in self.pages.items()}
+        structure = {lang: names[names.index("body"):] for lang, names in tags.items()}
         for lang in ("de", "fr"):
             with self.subTest(lang=lang):
                 self.assertEqual(structure[lang], structure["en"], "markup differs from English")
@@ -101,6 +104,39 @@ class SiteTest(unittest.TestCase):
                     elif url.startswith("/"):
                         path = SITE / url.lstrip("/")
                         self.assertTrue((path / "index.html").exists() if url.endswith("/") else path.is_file(), url)
+
+    def test_language_detection_only_on_entry_page(self):
+        self.assertIn("navigator.languages", self.html["en"])
+        for lang in ("de", "fr"):
+            self.assertNotIn("navigator.languages", self.html[lang])
+
+    @unittest.skipUnless(shutil.which("node"), "node is required")
+    def test_language_detection(self):
+        script = re.search(r"<script>(.*?navigator\.languages.*?)</script>", self.html["en"], re.S)[1]
+        stay = None
+        cases = [  # browser languages, saved choice, referrer, expected redirect
+            (["fr-CH", "de"], None, "", "/fr/?a=1#work"),
+            (["de-CH"], None, "https://www.google.com/", "/de/?a=1#work"),
+            (["en-US", "en"], None, "", stay),
+            (["it-IT", "fr"], None, "", "/fr/?a=1#work"),
+            (["it-IT"], None, "", "/de/?a=1#work"),
+            (["fr"], "en", "", stay),
+            (["en"], "de", "", "/de/?a=1#work"),
+            (["fr"], "xx", "", "/fr/?a=1#work"),
+            (["fr"], None, BASE + "/fr/", stay),
+            ([], None, "", stay),
+        ]
+        for languages, saved, referrer, expected in cases:
+            with self.subTest(languages=languages, saved=saved, referrer=referrer):
+                context = {"languages": languages, "saved": saved, "referrer": referrer}
+                run = subprocess.run(["node", "-e", f"""
+                    const c = {json.dumps(context)}; let to = null;
+                    new Function('navigator', 'document', 'location', 'localStorage', {json.dumps(script)})(
+                      {{ languages: c.languages, language: c.languages[0] }}, {{ referrer: c.referrer }},
+                      {{ origin: '{BASE}', search: '?a=1', hash: '#work', replace: (u) => {{ to = u; }} }},
+                      {{ getItem: () => c.saved }});
+                    console.log(JSON.stringify(to));"""], capture_output=True, text=True, check=True)
+                self.assertEqual(json.loads(run.stdout), expected)
 
     def test_sitemap_and_robots(self):
         ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}

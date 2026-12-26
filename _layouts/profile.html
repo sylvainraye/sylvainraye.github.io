@@ -4,6 +4,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+{%- if page.url == "/" %}
+{% include language-redirect.html %}
+{%- endif %}
 {% include seo.html t=t %}
   <meta name="theme-color" content="#07141d">
   <link rel="icon" href="{{ '/assets/favicon.svg' | relative_url }}" type="image/svg+xml">

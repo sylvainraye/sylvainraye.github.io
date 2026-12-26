@@ -54,6 +54,19 @@
   }
 
   /* ----------------------------------------------------------------------
+     Language switcher: remember the choice for the next visit
+     ---------------------------------------------------------------------- */
+  document.querySelectorAll('.lang-switch a').forEach((link) => {
+    link.addEventListener('click', () => {
+      try {
+        localStorage.setItem('lang', link.hreflang);
+      } catch (error) {
+        /* storage blocked: the referrer check still keeps the choice */
+      }
+    });
+  });
+
+  /* ----------------------------------------------------------------------
      Header state, reading progress, hero parallax, active nav link
      ---------------------------------------------------------------------- */
   const navLinks = Array.from(document.querySelectorAll('.desktop-nav a[data-nav]'));

@@ -1,0 +1,18 @@
+  <script>
+    // Entry page only: sends new visitors to the version in their browser language.
+    // Skipped when they come from another page of the site, so the switcher always wins.
+    (function () {
+      var paths = { {%- for l in site.data.languages %}"{{ l.code }}": {{ l.path | relative_url | jsonify }}{% unless forloop.last %}, {% endunless %}{% endfor -%} };
+      var wanted = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language];
+      var target = null;
+      if (!wanted[0] || document.referrer.indexOf(location.origin + '/') === 0) return;
+      try { target = localStorage.getItem('lang'); } catch (e) { /* storage blocked */ }
+      for (var i = 0; i < wanted.length && !paths[target]; i++) {
+        target = wanted[i].slice(0, 2).toLowerCase();
+      }
+      if (!paths[target]) target = {{ site.fallback_lang | jsonify }};
+      if (target !== {{ page.lang | jsonify }}) {
+        location.replace(paths[target] + location.search + location.hash);
+      }
+    })();
+  </script>

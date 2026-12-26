@@ -10,6 +10,8 @@ Landing page statique en trois langues, responsive et sans dépendance externe, 
 | Allemand (orthographe suisse) | `/de/` | `_data/i18n/de.yml` |
 | Français | `/fr/` | `_data/i18n/fr.yml` |
 
+À l'arrivée sur `/`, le visiteur est dirigé vers la langue de son navigateur, ou vers l'allemand si elle n'est pas disponible (`fallback_lang` dans `_config.yml`). Son choix dans le sélecteur de langue est mémorisé et reste prioritaire. `/de/` et `/fr/` ne redirigent jamais.
+
 Les trois pages partagent le même gabarit, `_layouts/profile.html`. Pour changer un texte, modifier la même clé dans les trois fichiers. Les noms propres et les technologies, identiques partout, sont directement dans le gabarit.
 
 ## Aperçu local

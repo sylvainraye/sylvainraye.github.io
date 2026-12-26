@@ -138,6 +138,22 @@ class SiteTest(unittest.TestCase):
                     console.log(JSON.stringify(to));"""], capture_output=True, text=True, check=True)
                 self.assertEqual(json.loads(run.stdout), expected)
 
+    def test_accent_colours_are_readable(self):
+        css = (SITE / "css/styles.css").read_text(encoding="utf-8")
+        colour = dict(re.findall(r"--([\w-]+):\s*(#[0-9a-fA-F]{6})\s*;", css))
+
+        def luminance(value):
+            channels = [int(value[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+            r, g, b = [c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4 for c in channels]
+            return 0.2126 * r + 0.7152 * g + 0.0722 * b
+
+        pairs = [("white", "green"), ("green", "paper"), ("green", "paper-deep"),
+                 ("green-deep", "paper-deep"), ("green-light", "navy"), ("green-light", "navy-2")]
+        for pair in pairs:
+            with self.subTest(pair=pair):
+                low, high = sorted(luminance(colour[name]) for name in pair)
+                self.assertGreaterEqual((high + 0.05) / (low + 0.05), 4.5)  # WCAG AA
+
     def test_sitemap_and_robots(self):
         ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
         root = ET.parse(SITE / "sitemap.xml").getroot()

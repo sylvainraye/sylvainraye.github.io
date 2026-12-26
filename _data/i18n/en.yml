@@ -3,7 +3,7 @@
 
 seo:
   title: "Sylvain Rayé — CTO, Project Manager & eCommerce / PIM Specialist"
-  description: "Independent CTO, project manager and eCommerce & PIM specialist with 25 years of experience. Akeneo, Adobe Commerce and Shopify for Swiss and international brands."
+  description: "Independent CTO, project manager and eCommerce & PIM specialist with 20+ years of experience. Akeneo, Adobe Commerce and Shopify for Swiss and international brands."
   job_title: "Independent CTO, Project Manager and eCommerce & PIM Consultant"
   og_locale: "en_GB"
 
@@ -24,7 +24,7 @@ ui:
 
 hero:
   turning_complex_product_data_into: "Turning complex product data into <em>commerce that scales.</em>"
-  n25_years_of_experience_delivering: "25 years of experience delivering eCommerce, PIM and CRM platforms for Swiss and international brands — from the first requirement to go-live and long-term support."
+  years_of_experience_delivering: "20+ years of experience brining new technologies and delivering eCommerce, PIM and CRM platforms for Swiss and international brands — from the first requirement to go-live and long-term support."
   explore_selected_work: "Explore selected work"
   view_experience: "View experience"
   contact_via_linkedin: "Contact via LinkedIn"
@@ -32,7 +32,7 @@ hero:
   currently: "Currently"
   portrait_of_sylvain_ray: "Portrait of Sylvain Rayé"
   independent_consultant_open_for_work: "Independent Consultant, open for work"
-  i_am_a_partner_and: "I am a partner and father to two funny young children. I am a passionate person who embraces life. I enjoy sailing, building and repairing things, having a drink and playing poker or Simracing with friends."
+  i_am_a_partner_and: "I’m in a relationship and the proud father of two young children with a great sense of humour. I’m a passionate person who enjoys life to the full. I’m quite a practical sort and love building things, fixing them and understanding how they work. In my spare time, I go sailing, enjoy a drink and play poker with friends."
   scroll_to_profile: "Scroll to profile"
   scroll: "Scroll"
 
@@ -52,7 +52,7 @@ profile:
   where_business_strategy_meets_technical: "Where business strategy meets <em>technical delivery.</em>"
   i_sit_between_the_boardroom: "I sit between the boardroom and the codebase — translating commercial goals into platforms that are clean, connected and built to last."
   i_turn_complex_product_data: "I turn complex product data into reliable, scalable commerce — and I stay close to the details until it works in the real world."
-  over_25_years_and_40: "Over 25 years and 40+ delivered eCommerce, PIM and CRM projects, I have helped Swiss and international brands such as Rotho, Computacenter, Leroy Merlin South Africa, Jelmoli, ricardo, Kjus and Lalique bring ambitious platforms to life."
+  years_and_delivered_projects: "Over 20 years and 40+ delivered eCommerce, PIM and CRM projects, I have helped Swiss and international brands such as Rotho, Computacenter, Leroy Merlin South Africa, Jelmoli, ricardo, Kjus and Lalique bring ambitious platforms to life."
   my_work_spans_the_full: "My work spans the full lifecycle: requirements engineering, infrastructure setup, development and QA, business and marketing application integration, go-live and long-term support. As former owner of Diglin GmbH and former Head of Delivery at Arcmedia AG, I combine hands-on technical depth with clear, people-first leadership."
   endtoend_ownership: "End-to-end ownership"
   from_the_first_workshop_to: "From the first workshop to long-term support."
@@ -61,7 +61,7 @@ profile:
   handson_leadership: "Hands-on leadership"
   decentralised_teams_partner_agencies_and: "Decentralised teams, partner agencies and delivery at pace."
   at_a_glance: "At a glance"
-  n25_years: "25 years"
+  years: "20+ years"
   team_led: "Team led"
   n10_people: "10+ people"
   focus_areas: "Focus areas"
@@ -100,7 +100,7 @@ expertise:
   cybersecurity: "Cybersecurity"
 
 experience:
-  n25_years_of_building_leading: "25 years of <em>building, leading and delivering.</em>"
+  years_of_building_leading: "20+ years of <em>building, leading and delivering.</em>"
   from_metrology_laboratories_to_multitenant: "From metrology laboratories to multi-tenant commerce platforms — a career built on curiosity, ownership and getting things live."
   n082026_present: "08/2026 — Present"
   current: "Current"

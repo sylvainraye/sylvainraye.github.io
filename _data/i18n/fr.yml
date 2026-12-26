@@ -3,7 +3,7 @@
 
 seo:
   title: "Sylvain Rayé — CTO, chef de projet et spécialiste e-commerce / PIM"
-  description: "CTO indépendant, chef de projet et spécialiste e-commerce et PIM. 25 ans d’expérience, Akeneo, Adobe Commerce et Shopify pour des marques suisses."
+  description: "CTO indépendant, chef de projet et spécialiste e-commerce et PIM. 20+ ans d’expérience, Akeneo, Adobe Commerce et Shopify pour des marques suisses."
   job_title: "CTO indépendant, chef de projet et consultant e-commerce et PIM"
   og_locale: "fr_CH"
 
@@ -24,7 +24,7 @@ ui:
 
 hero:
   turning_complex_product_data_into: "Transformer des données produit complexes en <em>un commerce qui passe à l’échelle.</em>"
-  n25_years_of_experience_delivering: "25 ans d’expérience dans la mise en œuvre de plateformes de e-commerce, PIM et CRM pour des marques suisses et internationales — de la définition des besoins à la mise en service et au support à long terme."
+  years_of_experience_delivering: "20+ ans d’expérience dans la mise en œuvre de plateformes de e-commerce, PIM et CRM pour des marques suisses et internationales — de la définition des besoins à la mise en service et au support à long terme."
   explore_selected_work: "Découvrir mes réalisations"
   view_experience: "Voir mon parcours"
   contact_via_linkedin: "Me contacter sur LinkedIn"
@@ -32,7 +32,7 @@ hero:
   currently: "Actuellement"
   portrait_of_sylvain_ray: "Portrait de Sylvain Rayé"
   independent_consultant_open_for_work: "Consultant indépendant, disponible pour de nouvelles missions"
-  i_am_a_partner_and: "Je suis en couple et père de deux jeunes enfants pleins d’humour. Je suis une personne passionnée qui profite pleinement de la vie. J’aime la voile, construire et réparer des choses, prendre un verre et jouer au poker ou faire du simracing avec des amis."
+  i_am_a_partner_and: "Je suis en couple et fier papa de deux jeunes enfants pleins d’humour. Je suis une personne passionnée qui profite pleinement de la vie. J'ai plutôt l'esprit pratique et j'adore construire, réparer et comprendre comment les choses fonctionnent. Sur mon temps libre, je pratique la voile, apprécie prendre un verre et jouer au poker avec des amis."
   scroll_to_profile: "Faire défiler vers le profil"
   scroll: "Faire défiler"
 
@@ -52,7 +52,7 @@ profile:
   where_business_strategy_meets_technical: "À la croisée de la stratégie d’entreprise et de la <em>mise en œuvre technique.</em>"
   i_sit_between_the_boardroom: "Je fais le lien entre la direction et le code — en traduisant les objectifs commerciaux en plateformes épurées, interconnectées et conçues pour durer."
   i_turn_complex_product_data: "Je transforme des données produit complexes en solutions e-commerce fiables et évolutives — et je reste attentif aux détails jusqu’à ce que tout fonctionne dans la réalité."
-  over_25_years_and_40: "En plus de 25 ans et plus de 40 projets e-commerce, PIM et CRM menés à bien, j’ai aidé des marques suisses et internationales telles que Rotho, Computacenter, Leroy Merlin Afrique du Sud, Jelmoli, ricardo, Kjus et Lalique à donner vie à des plateformes ambitieuses."
+  years_and_delivered_projects: "En plus de 20 ans et plus de 40 projets e-commerce, PIM et CRM menés à bien, j’ai aidé des marques suisses et internationales telles que Rotho, Computacenter, Leroy Merlin Afrique du Sud, Jelmoli, ricardo, Kjus et Lalique à donner vie à des plateformes ambitieuses."
   my_work_spans_the_full: "Mon travail couvre l’ensemble du cycle de vie : analyse des besoins, mise en place de l’infrastructure, développement et assurance qualité, intégration des applications métier et marketing, mise en service et support à long terme. En tant qu’ancien propriétaire de Diglin GmbH et ancien Head of Delivery chez Arcmedia AG, j’allie une expertise technique approfondie et concrète à un leadership clair et centré sur les personnes."
   endtoend_ownership: "Prise en charge de bout en bout"
   from_the_first_workshop_to: "Du premier atelier au support à long terme."
@@ -61,7 +61,7 @@ profile:
   handson_leadership: "Leadership de terrain"
   decentralised_teams_partner_agencies_and: "Équipes décentralisées, agences partenaires et exécution rapide."
   at_a_glance: "En bref"
-  n25_years: "25 ans"
+  years: "20+ ans"
   team_led: "Équipe dirigée"
   n10_people: "Plus de 10 personnes"
   focus_areas: "Domaines d’expertise"
@@ -100,7 +100,7 @@ expertise:
   cybersecurity: "Cybersécurité"
 
 experience:
-  n25_years_of_building_leading: "25 ans à <em>créer, diriger et mettre en œuvre.</em>"
+  years_of_building_leading: "20+ ans à <em>créer, diriger et mettre en œuvre.</em>"
   from_metrology_laboratories_to_multitenant: "Des laboratoires de métrologie aux plateformes e-commerce multi-tenant — une carrière fondée sur la curiosité, la prise de responsabilités et la mise en production."
   n082026_present: "08/2026 — Aujourd’hui"
   current: "En cours"

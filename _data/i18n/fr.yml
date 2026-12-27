@@ -5,6 +5,7 @@ seo:
   title: "Sylvain Rayé — CTO, chef de projet et spécialiste e-commerce / PIM"
   description: "CTO indépendant, chef de projet et spécialiste e-commerce et PIM. 20+ ans d’expérience, Akeneo, Adobe Commerce et Shopify pour des marques suisses."
   job_title: "CTO indépendant, chef de projet et consultant e-commerce et PIM"
+  service: "Conseil en e-commerce et PIM"
   og_locale: "fr_CH"
 
 ui:
@@ -51,7 +52,8 @@ clients:
 profile:
   where_business_strategy_meets_technical: "À la croisée de la stratégie d’entreprise et de la <em>mise en œuvre technique.</em>"
   i_sit_between_the_boardroom: "Je fais le lien entre la direction et le code — en traduisant les objectifs commerciaux en plateformes épurées, interconnectées et conçues pour durer."
-  i_turn_complex_product_data: "Je transforme des données produit complexes en solutions e-commerce fiables et évolutives — et je reste attentif aux détails jusqu’à ce que tout fonctionne dans la réalité."
+  i_turn_complex_product_data: "Je transforme des données produit complexes en solutions e-commerce fiables et évolutives — et je reste attentif aux détails jusqu’à ce que tout fonctionne en production."
+  independent_consultant_in_switzerland: "Je suis Sylvain Rayé, consultant indépendant en e-commerce et PIM. J’accompagne des entreprises en Suisse et dans toute l’Europe, en français, en allemand et en anglais."
   years_and_delivered_projects: "En plus de 20 ans et plus de 40 projets e-commerce, PIM et CRM menés à bien, j’ai aidé des marques suisses et internationales telles que Rotho, Computacenter, Leroy Merlin Afrique du Sud, Jelmoli, ricardo, Kjus et Lalique à donner vie à des plateformes ambitieuses."
   my_work_spans_the_full: "Mon travail couvre l’ensemble du cycle de vie : analyse des besoins, mise en place de l’infrastructure, développement et assurance qualité, intégration des applications métier et marketing, mise en service et support à long terme. En tant qu’ancien propriétaire de Diglin GmbH et ancien Head of Delivery chez Arcmedia AG, j’allie une expertise technique approfondie et concrète à un leadership clair et centré sur les personnes."
   endtoend_ownership: "Prise en charge de bout en bout"

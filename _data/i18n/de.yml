@@ -1,10 +1,11 @@
-# German (Swiss spelling: ss instead of ß). Keys must match en.yml.
+# German (Swiss spelling: ss instead of ss). Keys must match en.yml.
 # Values may contain HTML, except in "seo", which is plain text.
 
 seo:
   title: "Sylvain Rayé – CTO, Projektleiter & E-Commerce-/PIM-Spezialist"
   description: "Selbstständiger CTO, Projektleiter und Spezialist für E-Commerce & PIM mit 20+ Jahren Erfahrung. Akeneo, Adobe Commerce und Shopify für Schweizer Marken."
   job_title: "Selbstständiger CTO, Projektleiter und Berater für E-Commerce & PIM"
+  service: "Beratung für E-Commerce und PIM"
   og_locale: "de_CH"
 
 ui:
@@ -31,8 +32,8 @@ hero:
   current_role: "Aktuelle Position"
   currently: "Aktuell"
   portrait_of_sylvain_ray: "Porträt von Sylvain Rayé"
-  independent_consultant_open_for_work: "Selbstständiger Berater, offen für Aufträge"
-  i_am_a_partner_and: "Ich bin in einer Beziehung und stolzer Vater von zwei kleinen Kindern mit viel Humor. Ich bin ein leidenschaftlicher Mensch, der das Leben in vollen Zügen genießt. Ich bin eher praktisch veranlagt und liebe es, Dinge zu bauen, zu reparieren und zu verstehen, wie sie funktionieren. In meiner Freizeit gehe ich segeln, trinke gerne ein Gläschen und spiele Poker mit Freunden."
+  independent_consultant_open_for_work: "Selbstständiger Berater, offen für Missionen"
+  i_am_a_partner_and: "Ich bin in einer Beziehung und stolzer Vater von zwei kleinen Kindern mit viel Humor. Ich bin ein leidenschaftlicher Mensch, der das Leben in vollen Zügen geniesst. Ich bin eher praktisch veranlagt und liebe es, Dinge zu bauen, zu reparieren und zu verstehen, wie sie funktionieren. In meiner Freizeit gehe ich segeln, trinke gerne ein Gläschen und spiele Poker mit Freunden."
   scroll_to_profile: "Zum Profil scrollen"
   scroll: "Scrollen"
 
@@ -52,6 +53,7 @@ profile:
   where_business_strategy_meets_technical: "Wo Geschäftsstrategie auf <em>technische Umsetzung trifft.</em>"
   i_sit_between_the_boardroom: "Ich bewege mich zwischen der Geschäftsleitung und dem Code – und setze geschäftliche Ziele in Plattformen um, die übersichtlich, vernetzt und auf Langlebigkeit ausgelegt sind."
   i_turn_complex_product_data: "Ich verwandle komplexe Produktdaten in zuverlässigen, skalierbaren E-Commerce – und behalte die Details im Blick, bis alles in der Praxis funktioniert."
+  independent_consultant_in_switzerland: "Ich bin Sylvain Rayé, selbstständiger Berater für E-Commerce und PIM. Ich arbeite für Unternehmen in der Schweiz und in ganz Europa, auf Deutsch, Französisch und Englisch."
   years_and_delivered_projects: "In über 20 Jahren und mit mehr als 40 realisierten E-Commerce-, PIM- und CRM-Projekten habe ich Schweizer und internationale Marken wie Rotho, Computacenter, Leroy Merlin Südafrika, Jelmoli, ricardo, Kjus und Lalique dabei unterstützt, ambitionierte Plattformen zum Leben zu erwecken."
   my_work_spans_the_full: "Meine Arbeit umfasst den gesamten Lebenszyklus: Anforderungsanalyse, Infrastrukturaufbau, Entwicklung und Qualitätssicherung, Integration von Geschäfts- und Marketinganwendungen, Go-Live und langfristiger Support. Als ehemaliger Inhaber der Diglin GmbH und ehemaliger Head of Delivery bei der Arcmedia AG verbinde ich fundiertes technisches Fachwissen mit einer klaren, menschenorientierten Führung."
   endtoend_ownership: "End-to-End-Verantwortung"

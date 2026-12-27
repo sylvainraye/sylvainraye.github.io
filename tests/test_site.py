@@ -76,6 +76,10 @@ class SiteTest(unittest.TestCase):
             with self.subTest(lang=lang):
                 graph = json.loads(page.json_ld[0])["@graph"]
                 self.assertEqual([n["@type"] for n in graph], ["WebSite", "ProfilePage", "Person"])
+                person = graph[2]
+                self.assertEqual(person["knowsLanguage"], ["en", "de", "fr"])
+                self.assertTrue(person["makesOffer"]["itemOffered"]["name"])
+                self.assertEqual([a["name"] for a in person["makesOffer"]["areaServed"]], ["Switzerland", "Europe"])
 
     def test_translations_are_complete(self):
         tags = {lang: [t for t, _ in page.tags] for lang, page in self.pages.items()}

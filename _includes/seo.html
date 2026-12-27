@@ -60,6 +60,15 @@
         "description": {{ t.seo.description | jsonify }},
         "sameAs": ["https://www.linkedin.com/in/sylvainraye/", "https://github.com/diglin"],
         "knowsAbout": ["eCommerce", "Product Information Management (PIM)", "CRM", "ERP integration", "Akeneo", "Adobe Commerce", "Magento", "Shopify", "Shopware", "Sylius", "OroCommerce", "IT architecture", "Agile project management", "DevOps", "AI automation"],
+        "knowsLanguage": ["en", "de", "fr"],
+        "makesOffer": {
+          "@type": "Offer",
+          "itemOffered": { "@type": "Service", "name": {{ t.seo.service | jsonify }} },
+          "areaServed": [
+            { "@type": "Country", "name": "Switzerland" },
+            { "@type": "Place", "name": "Europe" }
+          ]
+        },
         "alumniOf": { "@type": "CollegeOrUniversity", "name": "Conservatoire National des Arts et Métiers (EICNAM)" },
         "hasCredential": [
           { "@type": "EducationalOccupationalCredential", "name": "Magento 2 Solution Specialist" },
